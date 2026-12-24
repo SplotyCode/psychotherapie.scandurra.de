@@ -27,12 +27,12 @@ function lookup(values, name, kind) {
 
 function render(template, data, components) {
     return template
-        .replace(/\{\{#each (\w+)\}\}([\s\S]*?)\{\{\/each\}\}/g, (_, name, body) =>
+        .replace(/\{\{#each (\w+)}}([\s\S]*?)\{\{\/each}}/g, (_, name, body) =>
             lookup(data, name, 'list').map((item) => render(body, { ...data, ...item }, components)).join(''))
-        .replace(/\{\{#if (\w+)\}\}([\s\S]*?)(?:\{\{else\}\}([\s\S]*?))?\{\{\/if\}\}/g,
+        .replace(/\{\{#if (\w+)}}([\s\S]*?)(?:\{\{else}}([\s\S]*?))?\{\{\/if}}/g,
             (_, name, yes, no = '') => data[name] ? yes : no)
         // One pass, so that inserted values are never interpreted as templates.
-        .replace(/\{\{(> )?(\w+)\}\}/g, (_, partial, name) => partial
+        .replace(/\{\{(> )?(\w+)}}/g, (_, partial, name) => partial
             ? render(lookup(components, name, 'component'), data, components)
             : lookup(data, name, 'value'));
 }
