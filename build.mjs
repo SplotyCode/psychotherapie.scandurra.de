@@ -1,7 +1,7 @@
 // Builds src/ into dist/ and minifies HTML and CSS.
 //
-// Template syntax (layouts and components only, page content is inserted as is):
-//   {{name}}                             value from site.json or the page's front matter
+// Template syntax (layouts, components and pages):
+//   {{name}}, {{group.name}}             value from site.json or the page's front matter
 //   {{> name}}                           src/components/name.html
 //   {{#if name}}...{{else}}...{{/if}}    conditional, else is optional, no nesting
 //   {{#each name}}...{{/each}}           loop over a list
@@ -32,9 +32,9 @@ function render(template, data, components) {
         .replace(/\{\{#if (\w+)}}([\s\S]*?)(?:\{\{else}}([\s\S]*?))?\{\{\/if}}/g,
             (_, name, yes, no = '') => data[name] ? yes : no)
         // One pass, so that inserted values are never interpreted as templates.
-        .replace(/\{\{(> )?(\w+)}}/g, (_, partial, name) => partial
+        .replace(/\{\{(> )?([\w.]+)}}/g, (_, partial, name) => partial
             ? render(lookup(components, name, 'component'), data, components)
-            : lookup(data, name, 'value'));
+            : name.split('.').reduce((values, key) => lookup(values, key, 'value'), data));
 }
 
 function parsePage(source, file) {
@@ -82,12 +82,13 @@ for (const file of pages) {
     const { meta, content } = parsePage(await read(`pages/${encodeURIComponent(file)}`), file);
     const url = file.normalize('NFC');
     const layout = meta.layout ?? 'base';
-    const html = render(lookup(layouts, layout, 'layout'), {
+    const data = {
         ...site,
         ...meta,
         navigation: site.navigation.map((item) => ({ ...item, active: item.url === url })),
-        content,
-    }, components);
+    };
+    data.content = render(content, data, components);
+    const html = render(lookup(layouts, layout, 'layout'), data, components);
     await writeFile(new URL(encodeURIComponent(url), dist), await minify(html, htmlOptions));
 }
 
