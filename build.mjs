@@ -82,7 +82,7 @@ for (const file of pages) {
     const { meta, content } = parsePage(await read(`pages/${encodeURIComponent(file)}`), file);
     const url = file.normalize('NFC');
     const layout = meta.layout ?? 'base';
-    const html = layout === 'none' ? content : render(lookup(layouts, layout, 'layout'), {
+    const html = render(lookup(layouts, layout, 'layout'), {
         ...site,
         ...meta,
         navigation: site.navigation.map((item) => ({ ...item, active: item.url === url })),
