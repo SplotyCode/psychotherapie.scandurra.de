@@ -6,7 +6,9 @@
         "node": ">=22"
     },
     "scripts": {
-        "build": "node build.mjs"
+        "build": "node build.mjs",
+        "check": "node check.mjs",
+        "dev": "node dev.mjs"
     },
     "devDependencies": {
         "html-minifier-terser": "^7.2.0",
