@@ -37,6 +37,10 @@ h1, h2 {
     font-weight: 400;
 }
 
+h2 {
+    font-size: 1.375rem;
+}
+
 h3 {
     font-size: 1.125rem;
     font-weight: 600;
@@ -173,15 +177,19 @@ article:not(.welcome) > * + *, .welcome-text > * + * {
 }
 
 article:not(.welcome) > * + h2 {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
+}
+
+article:not(.welcome) > h1 + h2 {
+    margin-top: 1.25rem;
 }
 
 article:not(.welcome) > * + h3 {
     margin-top: 1.75rem;
 }
 
-article:not(.welcome) > h3 + * {
-    margin-top: 0.35rem;
+article:not(.welcome) > h2 + p, article:not(.welcome) > h3 + p {
+    margin-top: 0.4rem;
 }
 
 article ul {
@@ -349,7 +357,7 @@ footer a {
         padding: 1.5rem 1.25rem;
     }
 
-    h1, h2 {
+    h1 {
         font-size: 1.5rem;
     }
 
