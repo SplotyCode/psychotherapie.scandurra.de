@@ -61,23 +61,18 @@ a{
 
 /* Topbar */
 
-#menubar{
-    width: 100%;
-    text-align: right;
-    display:block;
-    background:#ffffff;
+#menubar {
+    display:none;
+    background:#fff;
 }
 
-#menubar ul{
+#menubar summary {
     display:block;
     width:2em;
-    padding:0,9em;
+    cursor:pointer;
 }
 
-#menubar ul li {
-    display:inline;
-}
-#menubar ul li a.menubutton{
+#menubar summary::-webkit-details-marker {
     display:none;
 }
 
@@ -241,15 +236,32 @@ footer ul li a {
     body {
         font-size:86%;
     }
-    #menubar ul li a.menubutton {
+    #menubar {
         display:block;
     }
     nav {
-        display:none;
         height:auto;
+        display:grid;
+        grid-template-rows:0fr;
+        visibility:hidden;
+        transition:grid-template-rows 0.6s ease-in-out, visibility 0.6s;
+    }
+    nav > ul {
+        min-height:0;
+        overflow:hidden;
+    }
+    #menubar[open] ~ nav {
+        grid-template-rows:1fr;
+        visibility:visible;
     }
     nav ul li {
         display:block;
         margin:0.3em 0em 0.3em 0em;
     } 
+}
+
+@media (prefers-reduced-motion: reduce) {
+    nav {
+        transition:none;
+    }
 }
