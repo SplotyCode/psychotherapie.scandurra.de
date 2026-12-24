@@ -177,13 +177,13 @@ nav ul li a.active {
 }
 
 #main aside section h2 {
-    padding: 0.2em 1.25em !important;
+    padding: 0.2em 1.25em;
     line-height: 1.2em;
     color: #E7590B;
 }
 
-.first-section {
-    margin-top: 0 !important;
+#main aside .first-section {
+    margin-top: 0;
 }
 
 #main aside section ul {
