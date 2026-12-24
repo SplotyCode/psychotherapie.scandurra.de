@@ -60,6 +60,30 @@ a {
     text-decoration: none;
 }
 
+#main a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+:focus-visible {
+    outline: 0.188em solid #E7590B;
+    outline-offset: 0.125em;
+}
+
+.skip-link {
+    position: absolute;
+    left: -999em;
+    padding: 0.625em 0.938em;
+    background: #FFFFFF;
+    color: #2F2D2C;
+    font-family: Helvetica;
+}
+
+.skip-link:focus {
+    left: 0.625em;
+    top: 0.625em;
+}
+
 /* Topbar */
 
 #menubar {
@@ -126,7 +150,7 @@ nav ul li a:hover {
     border-bottom: 0.188em solid #E7590B;
 }
 
-nav ul li a.active {
+nav ul li a[aria-current="page"] {
     border-bottom: 0.188em solid #E7590B;
 }
 
