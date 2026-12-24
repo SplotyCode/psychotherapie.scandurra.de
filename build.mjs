@@ -55,7 +55,6 @@ const htmlOptions = {
     // Keep one space: navigation items and columns are inline, so the gaps between them are visible.
     conservativeCollapse: true,
     removeComments: true,
-    minifyJS: true,
 };
 
 // Oldest browsers the CSS output has to work in.
@@ -78,7 +77,7 @@ for (const file of (await readdir(dist, { recursive: true })).filter((file) => f
 }
 
 const sitemap = [];
-const pages = (await readdir(new URL('pages/', src))).filter((file) => file.endsWith('.html'));
+const pages = (await readdir(new URL('pages/', src))).filter((file) => file.endsWith('.html')).sort();
 for (const file of pages) {
     const { meta, content } = parsePage(await read(`pages/${encodeURIComponent(file)}`), file);
     const url = file.normalize('NFC');
