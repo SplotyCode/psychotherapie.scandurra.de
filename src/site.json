@@ -1,0 +1,12 @@
+{
+    "title": "Dipl.-Psych. B. Scandurra",
+    "navigation": [
+        { "url": "index.html", "label": "Home" },
+        { "url": "psychotherapie.html", "label": "Allgemeines" },
+        { "url": "arbeitsweise.html", "label": "Meine Arbeitsweise" },
+        { "url": "Behandlungsangebot.html", "label": "Behandlungsangebot" },
+        { "url": "übermich.html", "label": "Über mich" },
+        { "url": "ablauf.html", "label": "Ablauf und Kosten" },
+        { "url": "Kontakt.html", "label": "Kontakt" }
+    ]
+}

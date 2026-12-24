@@ -1,0 +1,11 @@
+{
+    "name": "psychotherapie.scandurra.de",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": ">=22"
+    },
+    "scripts": {
+        "build": "node build.mjs"
+    }
+}
