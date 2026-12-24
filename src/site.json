@@ -1,14 +1,16 @@
 {
     "title": "Dipl.-Psych. B. Scandurra",
+    "url": "https://www.scandurra.de/",
     "practice": {
         "phone": "0151-44230668",
         "phoneLink": "+4915144230668",
         "email": "psychotherapie@scandurra.de",
         "street": "Hauptstraße 39-41",
-        "city": "65719 Hofheim im Taunus"
+        "postalCode": "65719",
+        "city": "Hofheim im Taunus"
     },
     "navigation": [
-        { "url": "index.html", "label": "Home" },
+        { "url": "./", "label": "Home" },
         { "url": "psychotherapie.html", "label": "Allgemeines" },
         { "url": "arbeitsweise.html", "label": "Meine Arbeitsweise" },
         { "url": "Behandlungsangebot.html", "label": "Behandlungsangebot" },

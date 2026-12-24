@@ -1,13 +1,30 @@
 <!doctype html>
 <html lang="de">
     <head>
+        {{#if notFound}}
+            <!-- GitHub Pages serves this page for any missing path, also nested ones. -->
+            <base href="/">
+        {{/if}}
         <title>{{title}}</title>
         <link rel="stylesheet" href="stylesheet.css" type="text/css">
+        <link rel="icon" href="favicon.svg" type="image/svg+xml">
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="{{description}}">
+        {{#if notFound}}
+            <meta name="robots" content="noindex">
+        {{else}}
+            <link rel="canonical" href="{{canonical}}">
+            <meta property="og:type" content="website">
+            <meta property="og:locale" content="de_DE">
+            <meta property="og:title" content="{{title}}">
+            <meta property="og:description" content="{{description}}">
+            <meta property="og:url" content="{{canonical}}">
+            <meta property="og:image" content="{{url}}image/Praxis.jpg">
+        {{/if}}
     </head>
     <body>
-        <a class="skip-link" href="#main">Zum Inhalt springen</a>
+        <a class="skip-link" href="{{#if notFound}}404.html{{/if}}#main">Zum Inhalt springen</a>
         {{> header}}
         {{> navigation}}
         <main id="main">
