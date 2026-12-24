@@ -72,7 +72,7 @@ await cp(new URL('assets/', src), dist, { recursive: true });
 for (const file of (await readdir(dist, { recursive: true })).filter((file) => file.endsWith('.css'))) {
     const url = new URL(file, dist);
     const { code } = transform({
-        filename: file, code: await readFile(url), minify: true, targets: cssTargets, errorRecovery: true,
+        filename: file, code: await readFile(url), minify: true, targets: cssTargets,
     });
     await writeFile(url, code);
 }
