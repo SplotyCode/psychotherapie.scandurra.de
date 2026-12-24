@@ -31,8 +31,8 @@ function render(template, data, components) {
             lookup(data, name, 'list').map((item) => render(body, { ...data, ...item }, components)).join(''))
         .replace(/\{\{#if (\w+)}}([\s\S]*?)(?:\{\{else}}([\s\S]*?))?\{\{\/if}}/g,
             (_, name, yes, no = '') => data[name] ? yes : no)
-        // One pass, so that inserted values are never interpreted as templates.
-        .replace(/\{\{(> )?([\w.]+)}}/g, (_, partial, name) => partial
+        // One pass, so that inserted values are never interpreted as templates. Anything unknown fails the build.
+        .replace(/\{\{(> )?([^{}]+)}}/g, (_, partial, name) => partial
             ? render(lookup(components, name, 'component'), data, components)
             : name.split('.').reduce((values, key) => lookup(values, key, 'value'), data));
 }
@@ -55,7 +55,6 @@ const htmlOptions = {
     // Keep one space: navigation items and columns are inline, so the gaps between them are visible.
     conservativeCollapse: true,
     removeComments: true,
-    minifyJS: true,
 };
 
 // Oldest browsers the CSS output has to work in.
@@ -77,19 +76,32 @@ for (const file of (await readdir(dist, { recursive: true })).filter((file) => f
     await writeFile(url, code);
 }
 
-const pages = (await readdir(new URL('pages/', src))).filter((file) => file.endsWith('.html'));
+const sitemap = [];
+const pages = (await readdir(new URL('pages/', src))).filter((file) => file.endsWith('.html')).sort();
 for (const file of pages) {
     const { meta, content } = parsePage(await read(`pages/${encodeURIComponent(file)}`), file);
     const url = file.normalize('NFC');
+    // The home page is only ever linked as the directory itself.
+    const path = url === 'index.html' ? '' : encodeURIComponent(url);
+    const canonical = site.url + path;
+    if (!meta.notFound) sitemap.push(canonical);
     const layout = meta.layout ?? 'base';
     const data = {
         ...site,
         ...meta,
-        navigation: site.navigation.map((item) => ({ ...item, active: item.url === url })),
+        canonical,
+        navigation: site.navigation.map((item) => ({ ...item, active: item.url === (path ? url : './') })),
     };
     data.content = render(content, data, components);
     const html = render(lookup(layouts, layout, 'layout'), data, components);
     await writeFile(new URL(encodeURIComponent(url), dist), await minify(html, htmlOptions));
 }
+
+await writeFile(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemap.map((url) => `<url><loc>${url}</loc></url>`).join('\n')}
+</urlset>
+`);
+await writeFile(new URL('robots.txt', dist), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}sitemap.xml\n`);
 
 console.log(`Built ${pages.length} pages into dist/`);
